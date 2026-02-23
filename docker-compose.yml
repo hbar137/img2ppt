@@ -1,0 +1,12 @@
+services:
+  img2ppt:
+    build: .
+    ports:
+      - "3043:8000"
+    environment:
+      - CLAUDE_CODE_PATH=/usr/local/bin/claude
+      - HOME=/home/appuser
+    volumes:
+      - /home/chuchu/.local/share/claude/versions/2.1.50:/usr/local/bin/claude:ro
+      - /home/chuchu/.claude/.credentials.json:/home/appuser/.claude/.credentials.json:ro
+    restart: unless-stopped

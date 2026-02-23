@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image to PPT Converter</title>
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <link rel="stylesheet" href="/style.css?v=10">
+</head>
+<body>
+  <div class="container">
+    <h1>Image to PPT Converter</h1>
+    <p class="subtitle">Upload or paste an image of a diagram, and get an editable PowerPoint file.</p>
+
+    <div class="controls">
+      <label for="model-select">Model:</label>
+      <select id="model-select">
+        <option value="sonnet" selected>Sonnet 4.6</option>
+        <option value="opus">Opus 4.6</option>
+        <option value="haiku">Haiku 4.5</option>
+      </select>
+    </div>
+
+    <div id="drop-zone" class="drop-zone">
+      <p>Drag &amp; drop an image here, click to browse, or paste from clipboard (Ctrl+V)</p>
+      <input type="file" id="file-input" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+    </div>
+
+    <div id="preview-area" class="preview-area" hidden>
+      <img id="preview-img" alt="Preview">
+      <button id="clear-btn" class="btn btn-secondary">Clear</button>
+    </div>
+
+    <button id="convert-btn" class="btn btn-primary" disabled>Convert to PPT</button>
+
+    <div id="status" class="status" hidden>
+      <div class="spinner"></div>
+      <span id="status-text"></span>
+    </div>
+
+    <div id="progress-bar" class="progress-bar" hidden>
+      <div id="progress-fill" class="progress-fill">0%</div>
+    </div>
+
+    <div id="error" class="error" hidden></div>
+
+    <!-- Results section -->
+    <div id="results" class="results" hidden>
+      <h2>Results</h2>
+
+      <div class="results-row">
+        <div class="result-card">
+          <h3>PPT Preview</h3>
+          <canvas id="ppt-thumbnail" class="ppt-thumbnail"></canvas>
+          <a id="download-link" class="btn btn-success" download="converted.pptx">Download .pptx</a>
+        </div>
+      </div>
+
+      <div class="shapes-table-wrap">
+        <h3>Extracted Shapes (<span id="shape-count">0</span>)</h3>
+        <table id="shapes-table" class="shapes-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Type</th>
+              <th>Position</th>
+              <th>Size</th>
+              <th>Fill</th>
+              <th>Text</th>
+            </tr>
+          </thead>
+          <tbody id="shapes-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="log-area" class="log-area">
+      <strong>Log:</strong>
+      <pre id="log"></pre>
+    </div>
+  </div>
+
+  <script src="/script.js?v=10"></script>
+</body>
+</html>
